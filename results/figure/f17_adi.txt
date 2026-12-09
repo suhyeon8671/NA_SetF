@@ -1,0 +1,61 @@
+F17: Peaceman–Rachford ADI
+
+(1) Thomas solver residual on a 7x7 test (dense product as a check): 4.4e-16
+    IC-1, n = 40, r = 10, 5 steps: max |U^5 - g_ADI^5 U^0| = 1.4e-15  (g_ADI = 0.883958)
+
+(2) temporal order, IC-1, n = 40, T = 0.1, error vs semi-discrete exact (4), max norm
+        dt        ADI error   order     CN error    order
+  1.000e-02   2.226e-04      -     8.922e-04      -  
+  5.000e-03   5.562e-05    2.001   2.226e-04    2.003
+  2.500e-03   1.390e-05    2.000   5.562e-05    2.001
+  1.250e-03   3.476e-06    2.000   1.390e-05    2.000
+  6.250e-04   8.690e-07    2.000   3.476e-06    2.000
+  → 기울기 2. IC-1(모드 (1,1))에서는 g_ADI(Δt) = g1(μ)² 이 CN을 Δt/2로 두 번 한 것과 정확히 같아서,
+    ADI(Δt)의 오차 = CN(Δt/2)의 오차, 즉 CN보다 4배 작다 (λ11 = 2μ1 이라 가능한 우연한 일치).
+
+(3) work–precision, IC-1, T = 0.1, error vs exact PDE solution, time = median of 3 runs
+  FTCS                      n =   10  dt = 2.500e-03  err = 4.556e-03  time = 0.0011 s  CG = 0
+  FTCS                      n =   20  dt = 6.250e-04  err = 1.130e-03  time = 0.0046 s  CG = 0
+  FTCS                      n =   40  dt = 1.563e-04  err = 2.821e-04  time = 0.0328 s  CG = 0
+  FTCS                      n =   80  dt = 3.906e-05  err = 7.049e-05  time = 0.2491 s  CG = 0
+  FTCS                      n =  160  dt = 9.766e-06  err = 1.762e-05  time = 2.0782 s  CG = 0
+  Backward Euler            n =   10  dt = 1.000e-02  err = 2.839e-02  time = 0.0009 s  CG = 12
+  Backward Euler            n =   20  dt = 2.500e-03  err = 7.272e-03  time = 0.0046 s  CG = 70
+  Backward Euler            n =   40  dt = 6.250e-04  err = 1.829e-03  time = 0.0278 s  CG = 309
+  Backward Euler            n =   80  dt = 1.563e-04  err = 4.579e-04  time = 0.2024 s  CG = 1269
+  Backward Euler            n =  160  dt = 3.906e-05  err = 1.145e-04  time = 4.5196 s  CG = 5108
+  Crank–Nicolson            n =   10  dt = 1.000e-02  err = 1.381e-03  time = 0.0012 s  CG = 13
+  Crank–Nicolson            n =   20  dt = 5.000e-03  err = 3.422e-04  time = 0.0070 s  CG = 46
+  Crank–Nicolson            n =   40  dt = 2.500e-03  err = 8.537e-05  time = 0.0224 s  CG = 137
+  Crank–Nicolson            n =   80  dt = 1.250e-03  err = 2.133e-05  time = 0.0686 s  CG = 406
+  Crank–Nicolson            n =  160  dt = 6.250e-04  err = 5.332e-06  time = 0.6059 s  CG = 1170
+  ADI (Peaceman–Rachford)   n =   10  dt = 1.000e-02  err = 2.045e-03  time = 0.0028 s  CG = 0
+  ADI (Peaceman–Rachford)   n =   20  dt = 5.000e-03  err = 5.089e-04  time = 0.0091 s  CG = 0
+  ADI (Peaceman–Rachford)   n =   40  dt = 2.500e-03  err = 1.271e-04  time = 0.0317 s  CG = 0
+  ADI (Peaceman–Rachford)   n =   80  dt = 1.250e-03  err = 3.176e-05  time = 0.1178 s  CG = 0
+  ADI (Peaceman–Rachford)   n =  160  dt = 6.250e-04  err = 7.940e-06  time = 0.5063 s  CG = 0
+  n = 40: spatial error |semi-discrete - PDE| = 1.410e-04. CN: 1.410e-04 - (time error) → the two errors have opposite signs and partly cancel (F11 (b)), ADI's smaller time error cancels less.
+  fastest run reaching error <= 0.0001:
+    FTCS                      n = 80, 0.2491 s
+    Backward Euler            not reached
+    Crank–Nicolson            n = 40, 0.0224 s
+    ADI (Peaceman–Rachford)   n = 80, 0.1178 s
+
+(4) cost per time step on IC-2 (rough data), dt = 0.1 h (r = 0.1 n), first 5 steps, median of 3
+      n     r     CN+CG time/step   CG iterations/step   ADI time/step   ratio CN/ADI
+     20    2.0        1.502 ms            26.0              0.728 ms         2.1
+     40    4.0        3.008 ms            42.2              0.768 ms         3.9
+     80    8.0        7.483 ms            60.4              1.477 ms         5.1
+    160   16.0       31.876 ms            85.6              3.519 ms         9.1
+  fitted growth of time/step with n: CN+CG ~ n^1.45, ADI ~ n^0.78 (theory: ADI n^2; CG n^2 x sqrt(1 + 4r) iterations ~ n^2.5 when r ∝ n)
+  ※ 이 크기에서는 ADI의 시간이 연산량(n²)보다 파이썬 반복문 횟수(Thomas 알고리즘의 n번)에 좌우돼서
+    기울기가 이론보다 작게 나온다. 그래도 n = 160에서 CN+CG보다 한 스텝이 훨씬 싸다.
+
+(5) IC-2, n = 40, r = 10: max-norm error vs semi-discrete exact (sine-mode reference), interior min U
+    step    ADI error   CN error   BE error    ADI min U   CN min U
+       1    4.036e-01   5.394e-01  1.023e-01   +0.0002    -0.2425
+       2    3.429e-01   4.467e-01  4.927e-02   +0.0017    +0.0014
+       5    1.627e-01   2.921e-01  3.658e-02   +0.0026    -0.0672
+    ADI의 고주파 증폭인자: (높은, 낮은) 모드는 g → −1 (부호 교대), (높은, 높은) 모드는 g → (−1)(−1) = +1.
+    → ADI도 L-안정이 아니다. 이 경우 음수는 생기지 않았지만(모서리의 (높은, 높은) 모드가 부호를 안 바꿔서),
+      불연속선 근처 톱니 진동이 남아 오차가 BE보다 4~7배 크다. 거친 데이터에는 시작 단계가 필요하다.

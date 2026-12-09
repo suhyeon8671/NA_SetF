@@ -1,0 +1,59 @@
+[1] FTCS, IC-1, n = 40, dt = 0.000125 (r = 0.2), T = 0.1
+    center 0.13871371,  err_PDE 1.974e-04,  err_semi 3.384e-04
+
+[2] IC-1, n = 40, T = 0.1, tol = 1e-10
+ scheme    dt      r   center      err_PDE    err_semi  CG_iters
+   BE    1e-02  16.0 0.165198  2.629e-02  2.615e-02      49
+   BE    5e-03   8.0 0.152353  1.344e-02  1.330e-02      82
+   BE    1e-03   1.6 0.141749  2.838e-03  2.697e-03     215
+   CN    1e-02  16.0 0.138160  7.512e-04  8.922e-04      53
+   CN    5e-03   8.0 0.138830  8.162e-05  2.226e-04      88
+   CN    1e-03   1.6 0.139043  1.321e-04  8.899e-06     230
+
+[3] one step: own CG vs dense numpy.linalg.solve (reference)
+ scheme   n     r   data     max|CG - ref|  CG_iters
+   BE   10   1.0  IC-1     4.441e-16         1
+   BE   10   1.0  random   1.617e-11        26
+   BE   10  10.0  IC-1     1.443e-15         1
+   BE   10  10.0  random   4.074e-12        34
+   BE   20   1.0  IC-1     9.437e-16         1
+   BE   20   1.0  random   9.313e-11        32
+   BE   20  10.0  IC-1     7.605e-15         1
+   BE   20  10.0  random   1.253e-11        64
+   CN   10   1.0  IC-1     4.441e-16         1
+   CN   10   1.0  random   4.374e-11        22
+   CN   10  10.0  IC-1     2.017e-15         1
+   CN   10  10.0  random   2.651e-10        31
+   CN   20   1.0  IC-1     9.437e-16         1
+   CN   20   1.0  random   8.073e-11        24
+   CN   20  10.0  IC-1     9.104e-15         1
+   CN   20  10.0  random   4.519e-10        53
+
+[4] total CG iterations to T = 0.1, IC-2, n = 40, tol = 1e-8
+ scheme     r   zero_start  warm_start
+   BE    0.5       1422       1380
+   BE    1.0       1042       1072
+   BE   10.0        475        552
+   CN    0.5       1030       1057
+   CN    1.0        807        815
+   CN   10.0        587        623
+
+[5] SPD check: B = I + sA, theory (eq. (3)) vs dense eigvalsh (reference)
+   n      s   theory_min  dense_min   theory_max  dense_max   kappa
+  10    0.5    1.097887   1.097887    4.902113   4.902113     4.47
+  10    1.0    1.195774   1.195774    8.804226   8.804226     7.36
+  10    5.0    1.978870   1.978870   40.021130  40.021130    20.22
+  10   10.0    2.957739   2.957739   79.042261  79.042261    26.72
+  20    0.5    1.024623   1.024623    4.975377   4.975377     4.86
+  20    1.0    1.049247   1.049247    8.950753   8.950753     8.53
+  20    5.0    1.246233   1.246233   40.753767  40.753767    32.70
+  20   10.0    1.492466   1.492466   80.507534  80.507534    53.94
+ s = -0.05: SPD (smallest eigenvalue 0.601)
+ s = -0.2: rejected -> B = I + sA is not SPD: smallest eigenvalue 1 + s*lambda = -5.975e-01 <= 0 (s = -0.2)
+ s = -0.2, check=False: rejected in the loop -> B is not SPD: p^T B p = -6.509e+00 <= 0 at iteration 2
+
+[6] harness, IC-1, n = 40, dt = 0.000125, T = 0.1 (time = median of 3 runs)
+ method   err_PDE    err_semi   time_s    CG_iters
+  FTCS  1.974e-04  3.384e-04  0.0460         0
+    BE  4.791e-04  3.381e-04  0.1700       800
+    CN  1.409e-04  1.390e-07  0.1887       800

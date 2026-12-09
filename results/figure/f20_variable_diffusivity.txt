@@ -1,0 +1,23 @@
+F20: variable diffusivity, n = 40, IC-2, u = 0 on the boundary, alpha in {1, 10}
+lambda_max(A_alpha) by our own power iteration (4000 iterations, Rayleigh quotient)
+
+  field       lambda_max   Gershgorin <= 8*alpha_max   dt limit 2h^2/lambda_max   h^2/(4*alpha_max)   h^2/(4*alpha_min)
+  jump           79.6965     80.000 <=  80.0            1.5684e-05                 1.5625e-05          1.5625e-04
+  inclusion      77.4266     80.000 <=  80.0            1.6144e-05                 1.5625e-05          1.5625e-04
+  (alpha = 1 everywhere: lambda_max = 7.9877, dt limit 1.5649e-04)
+  → 넓이 4%인 inclusion도 lambda_max 가 jump와 거의 같다: 한계는 alpha_max 가 정한다.
+
+FTCS on the jump field (T = 0.05; stop if max|U| > 1e8)
+  case                          dt          steps   final t     max|U| at end   growth/step (measured)   1 - dt*lambda_max/h^2 (theory)
+  r_max = 0.20                  1.250e-05    4000  0.0500      8.823e-02    -0.5939                  -0.5939
+  r_max = 0.25                  1.563e-05    3200  0.0500      8.822e-02    -0.9924                  -0.9924
+  r_max = 0.26                  1.625e-05     358  0.0058      1.051e+08    -1.0721                  -1.0721
+  r_max = 0.30                  1.875e-05      75  0.0014      1.078e+08    -1.3909                  -1.3909
+  dt = h²/4 from α_min (r_max = 2.5)  1.563e-04       8  0.0013      3.265e+08    -18.9241                  -18.9241
+  (measured growth = signed geometric mean of c_{m+1}/c_m over the first 20 steps, c_m = coefficient of the top eigenvector)
+
+Backward Euler with dt = 10 h^2 (r_max = 100), 5 steps, CG tol 1e-10, warm start
+  jump      : interior min U = +2.826e-04, max U = 0.2474, CG iterations per step = [254, 240, 225, 208, 192]
+  inclusion : interior min U = +2.224e-03, max U = 0.4916, CG iterations per step = [178, 166, 159, 151, 143]
+  alpha = 1 : interior min U = +2.220e-03, max U = 0.5317, CG iterations per step = [72, 67, 62, 57, 52]
+  → implicit은 여전히 안정하고 0 <= U <= 1 을 지킨다. 대신 조건수 1 + 8 r_max 가 커져서 CG 반복이 늘어난다.

@@ -1,0 +1,36 @@
+F18: insulated walls (Neumann), cell-centred grid, ghost cells by reflection
+
+A_N check: max |sum(A_N u)| over a random u = 1.3e-15  (should be rounding)
+cos-mode eigenvector check: max|A_N v - lambda11 v| = 9.8e-16
+
+(1a) temporal order, n = 40, T = 0.1, error vs semi-discrete exact (max norm)
+      dt        BE error    order     CN error    order
+  2.0e-03   5.367e-03      -      3.554e-05      -  
+  1.0e-03   2.693e-03    0.995    8.885e-06    2.000
+  5.0e-04   1.349e-03    0.998    2.221e-06    2.000
+
+(1b) spatial order, CN with dt = h/10, T = 0.1, error vs exact PDE solution (max norm)
+      n      CN error    order
+     10    1.347e-03      -  
+     20    3.401e-04    1.986
+     40    8.524e-05    1.996
+     80    2.132e-05    1.999
+
+(2) conservation, box initial data, n = 40, H(0) = 0.250000, 200 steps
+    case                                   max |H(t) - H(0)| / H(0)    total CG iterations
+    FTCS, r = 1/4                            4.44e-16                   0
+    BE, r = 1, tol 1e-04, warm start         1.11e-16                   518
+    BE, r = 1, tol 1e-04, zero start         4.42e-04                   715
+    BE, r = 1, tol 1e-10, warm start         2.22e-16                   1358
+    BE, r = 1, tol 1e-10, zero start         6.88e-12                   1558
+    CN, r = 1, tol 1e-04, warm start         2.22e-16                   426
+    CN, r = 1, tol 1e-04, zero start         4.22e-04                   617
+    machine epsilon = 2.2e-16
+  → FTCS와 warm start CG는 tol과 상관없이 반올림 수준으로 보존된다.
+    zero start CG는 보존 오차가 tol 수준이다.
+  이유: B = I + sA_N 이면 1ᵀB = 1ᵀ. warm start(x0 = U^m)의 첫 잔차는 r0 = b − B U^m = −c·A_N U^m 꼴이라
+        합이 0이고, CG의 갱신 방향은 모두 r0, B r0, B² r0, ... 의 결합이라 합이 0이다.
+        따라서 CG를 어디서 멈추든 Σ U^{m+1} = Σ U^m. zero start는 첫 잔차의 합이 0이 아니라서
+        남은 잔차만큼(≈ tol) 열이 생기거나 사라진다.
+
+(3) BE r = 1: at t = 0.3, min U = 0.249995, max U = 0.250005, mean = 0.250000000000 (= H(0) / area = 0.250000000000)

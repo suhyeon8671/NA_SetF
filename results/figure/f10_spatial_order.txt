@@ -1,0 +1,12 @@
+F10: CN, IC-1, dt = h, T = 0.1, tol = 1e-10  (max-norm errors)
+  err_PDE     = |CN - exact PDE|            (combined: space + time)
+  err_semi    = |CN - semi-discrete exact|  (time part only)
+  err_spatial = |semi-discrete exact - exact PDE|  (space part only, no time stepping)
+     n        h       dt        r    err_PDE    order   err_semi    err_spatial  order   CG_iters
+    10  0.10000  0.10000    10.0  1.282e-01       -   1.305e-01   2.266e-03       -       1
+    20  0.05000  0.05000    20.0  2.327e-02   2.462   2.383e-02   5.645e-04   2.005       3
+    40  0.02500  0.02500    40.0  5.515e-03   2.077   5.656e-03   1.410e-04   2.001      18
+    80  0.01250  0.01250    80.0  1.361e-03   2.018   1.397e-03   3.524e-05   2.000      90
+   160  0.00625  0.00625   160.0  3.393e-04   2.004   3.481e-04   8.810e-06   2.000     320
+least-squares slope (n = 20..160): combined 2.032, spatial only 2.001   (theory: 2)
+n = 40: combined / spatial = 5.515e-03 / 1.410e-04 = 39.1  → with dt = h the combined error is mostly CN time error

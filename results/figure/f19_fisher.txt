@@ -1,0 +1,24 @@
+F19: Fisher u_t = Δu + u(1−u), IMEX Euler, strip [0,200]x[0,2], insulated walls, step initial data at x = 10, T = 80, CG tol 1e-10
+
+(A) solving the implicit step with CG (tol 1e-10, warm start), h = 0.25, dt = 0.05
+    as is: blow-up (min U < -1e-3) at t = 67.7
+    negative values clipped to 0: spurious ignition ahead of the front from t ≈ 36.0 (front 'jumps' faster than 3, then the whole strip is u ≈ 1)
+    이유: CG 오차는 절대 크기(≈ tol·||b||)로 영역 전체에 퍼진다. 파면 앞 꼬리의 참값(지수적으로 작은 값)보다 훨씬 크고,
+          u = 0 은 성장률 1의 불안정 평형점이라 잡음이 e^t 로 자란다 (음수면 폭발, 양수면 가짜 점화).
+    해결: 이 실험에서는 연립방정식을 직접 푼다 (heat.fisher.direct_solve: y 방향 cos 변환 + x 방향 Thomas).
+          M-행렬이라 소거와 대입이 모두 양수의 합이 되어, 아주 작은 꼬리도 상대 정확도로 계산되고 0 이상이 유지된다.
+
+(B) direct solves, three resolutions
+   h      dt     fit c (t>=20)   fit k (ln t)   c(T) measured   c*_disc (scheme)   Bramson 2 - 3/(2T)
+  0.500  0.100      2.0168         -1.761          1.9941            2.0142            1.9812
+  0.250  0.050      2.0066         -1.675          1.9850            2.0039            1.9812
+  0.125  0.025      2.0037         -1.636          1.9827            2.0010            1.9812
+
+읽는 법
+  - fit c 는 해상도를 높일수록 2에 다가가고, 이산 스킴의 속도 c*_disc 와 0.003 이내로 맞는다.
+    (c*_disc − 2 = 0.0142 → 0.0039 → 0.0010: 해상도를 두 배로 할 때마다 약 1/4. IMEX Euler는 1차지만 λ = 1 에서
+     σ = [ln(1+Δt) − ln(1−Δt)]/Δt = 2 + O(Δt²) 이라 Δt의 1차 항이 상쇄되어, 속도 오차는 2차로 준다.)
+  - fit k 는 −1.76 → −1.68 → −1.64 로 Bramson 의 −3/2 쪽으로 간다. 남은 차이는 t가 유한해서 생기는
+    더 작은 보정항(t^{−1/2} 꼴) 때문이다.
+  - 그래서 T = 80 에서 잰 속도 c(T) 는 2보다 작고 Bramson 예측 2 − 3/(2T) = 1.981 과 거의 같다.
+    '2와 다르다'가 틀린 결과가 아니라, 이론이 예측하는 느린 접근을 그대로 본 것이다.

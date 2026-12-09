@@ -1,0 +1,27 @@
+platform : Windows-11-10.0.26300-SP0
+processor: Intel64 Family 6 Model 142 Stepping 11, GenuineIntel
+cpu count: 8
+python   : 3.12.10
+numpy    : 2.5.5
+timing   : median of 3 runs (time.perf_counter)
+
+F12: work–precision, IC-1, T = 0.1, CG tol = 1e-10, error = max-norm vs exact PDE
+dt rules: FTCS h^2/(4 alpha), BE 1 h^2, CN 0.1 h
+
+time to reach error 0.0001:
+  FTCS            0.2760 s  (interpolated)
+  Backward Euler  5.9960 s  (extrapolated)
+  Crank–Nicolson  0.0129 s  (interpolated)
+  → fastest: Crank–Nicolson
+
+does backward Euler ever win?  (best error another scheme reaches in no more time)
+  BE n =   10, t = 0.0009 s, err 2.84e-02 | FTCS: no run this fast (cheapest n=10: 4.56e-03 in 0.0042 s), Crank–Nicolson: no run this fast (cheapest n=10: 1.38e-03 in 0.0014 s)  → no comparison (time < 1 ms: timing noise)
+  BE n =   20, t = 0.0063 s, err 7.27e-03 | FTCS: 4.56e-03 (n=10), Crank–Nicolson: 3.42e-04 (n=20)  → BE loses
+  BE n =   40, t = 0.0269 s, err 1.83e-03 | FTCS: 1.13e-03 (n=20), Crank–Nicolson: 8.54e-05 (n=40)  → BE loses
+  BE n =   80, t = 0.2079 s, err 4.58e-04 | FTCS: 2.82e-04 (n=40), Crank–Nicolson: 2.13e-05 (n=80)  → BE loses
+  BE n =  160, t = 4.4449 s, err 1.15e-04 | FTCS: 1.76e-05 (n=160), Crank–Nicolson: 5.33e-06 (n=160)  → BE loses
+  → BE never wins in this range (4 points compared, 1 with no comparison)
+
+CG iterations per step (IC-1 is an eigenvector, so CG is unusually cheap here):
+  Backward Euler  n=10: 1.20, n=20: 1.75, n=40: 1.93, n=80: 1.98, n=160: 2.00
+  Crank–Nicolson  n=10: 1.30, n=20: 2.30, n=40: 3.42, n=80: 5.08, n=160: 7.31

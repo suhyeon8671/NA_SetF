@@ -1,0 +1,13 @@
+F9: FTCS, IC-2, n = 40, T = 0.05  (lambda_max = 7.98767, exact limit r <= 0.25039)
+checkerboard coefficient in IC-2: c0 = 1.154e-03
+     r        dt   steps   t_end    max|U|_end   g_theory(cb)  g_measured(cb)  shape_match
+  0.20  1.250e-04    400  0.05000    3.293e-01      -0.59753        -0.59753       0.0000
+  0.25  1.563e-04    320  0.05000    3.295e-01      -0.99692        -0.99692       0.0013
+  0.26  1.625e-04    307  0.04989    7.951e+06      -1.07679        -1.07679       0.9991
+  0.30  1.875e-04    266  0.04988    3.663e+35      -1.39630        -1.39630       0.9952
+
+when does the checkerboard become visible?  (|c_m| * max|v| > 0.5 * max|U^m|)
+  r = 0.20: never (|g| <= 1, the mode decays)
+  r = 0.25: never (|g| <= 1, the mode decays)
+  r = 0.26: step 81, t = 0.0132, |c| grew from 1.2e-03 to 4.6e-01
+  r = 0.30: step 45, t = 0.0084, |c| grew from 1.2e-03 to 3.9e+03

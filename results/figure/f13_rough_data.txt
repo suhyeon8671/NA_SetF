@@ -1,0 +1,29 @@
+F13: IC-2, n = 40, r = 10, dt = 0.00625, CG tol = 1e-10
+z = -r*lambda_max = -79.877  (≈ -8r = -80)
+theory: g_BE = 0.01236,  g_CN = -0.95115,  Rannacher start-up (BE(dt/2) twice) = 5.967e-04
+
+checkerboard-mode coefficient c_m  (c_0 = 1.154e-03)
+  step               BE              CN    CN+Rannacher
+     0        1.154e-03       1.154e-03       1.154e-03
+     1        1.426e-05      -1.097e-03       6.884e-07
+     2        1.764e-07       1.044e-03      -6.548e-07
+     3        2.181e-09      -9.927e-04       6.228e-07
+     4        2.697e-11       9.442e-04      -5.923e-07
+     5        3.338e-13      -8.981e-04       5.634e-07
+  measured ratio c_m / c_(m-1) for m = 2..5 (theory BE 0.0124, CN -0.9511):
+    BE            0.0124, 0.0124, 0.0124, 0.0124
+    CN            -0.9511, -0.9511, -0.9511, -0.9511
+    CN+Rannacher  -0.9511, -0.9511, -0.9511, -0.9511
+    CN+Rannacher first step: c_1 / c_0 = 5.967e-04 (theory 5.967e-04)
+
+max-norm distance from the semi-discrete exact solution, and min/max of U (exact: 0 <= u <= 1)
+  method          step   max|U - U_semi|     min U       max U
+  BE                1   1.023e-01     +0.000e+00  0.9326
+  BE                2   4.927e-02     +0.000e+00  0.8251
+  BE                5   3.658e-02     +0.000e+00  0.5317
+  CN                1   5.394e-01     -2.425e-01  0.9642
+  CN                2   4.467e-01     +0.000e+00  0.8374
+  CN                5   2.921e-01     -6.722e-02  0.4948
+  CN+Rannacher      1   5.519e-02     +0.000e+00  0.9415
+  CN+Rannacher      2   1.451e-02     +0.000e+00  0.8288
+  CN+Rannacher      5   3.008e-03     +0.000e+00  0.4967
