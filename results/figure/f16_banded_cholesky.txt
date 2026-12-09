@@ -4,52 +4,51 @@ F16: banded Cholesky of I + sA (bandwidth n-1), computed block by block, factori
     solve: residual max|Mx - b| = 1.1e-15, difference from numpy.linalg.solve (reference) = 3.3e-16
 (2) Cholesky vs CG (tol 1e-10), n = 40: BE on IC-2, r = 1, 50 steps: 7.4e-11;  CN on IC-1, dt = 0.1h, T = 0.1: 5.0e-12  (CG tolerance level)
 
-(3) work–precision, IC-1, T = 0.1, error vs exact PDE solution, time = median of 3 runs
-  FTCS     n =   10  dt = 2.500e-03  err = 4.556e-03  time = 0.0006 s  CG = 0
-  FTCS     n =   20  dt = 6.250e-04  err = 1.130e-03  time = 0.0031 s  CG = 0
-  FTCS     n =   40  dt = 1.563e-04  err = 2.821e-04  time = 0.0141 s  CG = 0
-  FTCS     n =   80  dt = 3.906e-05  err = 7.049e-05  time = 0.1320 s  CG = 0
-  FTCS     n =  160  dt = 9.766e-06  err = 1.762e-05  time = 1.4139 s  CG = 0
-  BE       n =   10  dt = 1.000e-02  err = 2.839e-02  time = 0.0007 s  CG = 12
-  BE       n =   20  dt = 2.500e-03  err = 7.272e-03  time = 0.0034 s  CG = 70
-  BE       n =   40  dt = 6.250e-04  err = 1.829e-03  time = 0.0188 s  CG = 309
-  BE       n =   80  dt = 1.563e-04  err = 4.579e-04  time = 0.1554 s  CG = 1269
-  BE       n =  160  dt = 3.906e-05  err = 1.145e-04  time = 3.5028 s  CG = 5108
-  CN       n =   10  dt = 1.000e-02  err = 1.381e-03  time = 0.0009 s  CG = 13
-  CN       n =   20  dt = 5.000e-03  err = 3.422e-04  time = 0.0025 s  CG = 46
-  CN       n =   40  dt = 2.500e-03  err = 8.537e-05  time = 0.0092 s  CG = 137
-  CN       n =   80  dt = 1.250e-03  err = 2.133e-05  time = 0.0461 s  CG = 406
-  CN       n =  160  dt = 6.250e-04  err = 5.332e-06  time = 0.5420 s  CG = 1170
-  BE-Chol  n =   10  dt = 1.000e-02  err = 2.839e-02  time = 0.0028 s  CG = 0
-  BE-Chol  n =   20  dt = 2.500e-03  err = 7.272e-03  time = 0.0155 s  CG = 0
-  BE-Chol  n =   40  dt = 6.250e-04  err = 1.829e-03  time = 0.1343 s  CG = 0
-  BE-Chol  n =   80  dt = 1.563e-04  err = 4.579e-04  time = 1.1760 s  CG = 0
-  BE-Chol  n =  160  dt = 3.906e-05  err = 1.145e-04  time = 21.7456 s  CG = 0
-  CN-Chol  n =   10  dt = 1.000e-02  err = 1.381e-03  time = 0.0034 s  CG = 0
-  CN-Chol  n =   20  dt = 5.000e-03  err = 3.422e-04  time = 0.0136 s  CG = 0
-  CN-Chol  n =   40  dt = 2.500e-03  err = 8.537e-05  time = 0.0657 s  CG = 0
-  CN-Chol  n =   80  dt = 1.250e-03  err = 2.133e-05  time = 0.3970 s  CG = 0
-  CN-Chol  n =  160  dt = 6.250e-04  err = 5.332e-06  time = 2.4552 s  CG = 0
+(3) work–precision, IC-1, T = 0.1, error vs exact PDE solution, time = median of 3 runs (min–max)
+  FTCS     n =   10  dt = 2.500e-03  err = 4.556e-03  time = 0.0010 s (0.0010–0.0011)  CG = 0
+  FTCS     n =   20  dt = 6.250e-04  err = 1.130e-03  time = 0.0045 s (0.0042–0.0050)  CG = 0
+  FTCS     n =   40  dt = 1.563e-04  err = 2.821e-04  time = 0.0357 s (0.0327–0.0439)  CG = 0
+  FTCS     n =   80  dt = 3.906e-05  err = 7.049e-05  time = 0.2860 s (0.2768–0.5057)  CG = 0
+  FTCS     n =  160  dt = 9.766e-06  err = 1.762e-05  time = 1.6526 s (1.6373–2.7593)  CG = 0
+  BE       n =   10  dt = 1.000e-02  err = 2.839e-02  time = 0.0009 s (0.0009–0.0016)  CG = 12
+  BE       n =   20  dt = 2.500e-03  err = 7.272e-03  time = 0.0051 s (0.0043–0.0051)  CG = 70
+  BE       n =   40  dt = 6.250e-04  err = 1.829e-03  time = 0.0276 s (0.0257–0.0284)  CG = 309
+  BE       n =   80  dt = 1.563e-04  err = 4.579e-04  time = 0.2115 s (0.2098–0.2821)  CG = 1269
+  BE       n =  160  dt = 3.906e-05  err = 1.145e-04  time = 4.4370 s (4.0610–5.0011)  CG = 5108
+  CN       n =   10  dt = 1.000e-02  err = 1.381e-03  time = 0.0014 s (0.0014–0.0019)  CG = 13
+  CN       n =   20  dt = 5.000e-03  err = 3.422e-04  time = 0.0038 s (0.0038–0.0038)  CG = 46
+  CN       n =   40  dt = 2.500e-03  err = 8.537e-05  time = 0.0141 s (0.0138–0.0142)  CG = 137
+  CN       n =   80  dt = 1.250e-03  err = 2.133e-05  time = 0.0678 s (0.0676–0.0698)  CG = 406
+  CN       n =  160  dt = 6.250e-04  err = 5.332e-06  time = 0.7112 s (0.6928–0.9125)  CG = 1170
+  BE-Chol  n =   10  dt = 1.000e-02  err = 2.839e-02  time = 0.0037 s (0.0036–0.0038)  CG = 0
+  BE-Chol  n =   20  dt = 2.500e-03  err = 7.272e-03  time = 0.0222 s (0.0222–0.0228)  CG = 0
+  BE-Chol  n =   40  dt = 6.250e-04  err = 1.829e-03  time = 0.1635 s (0.1533–0.1652)  CG = 0
+  BE-Chol  n =   80  dt = 1.563e-04  err = 4.579e-04  time = 1.5054 s (1.4776–1.5388)  CG = 0
+  BE-Chol  n =  160  dt = 3.906e-05  err = 1.145e-04  time = 27.2416 s (26.7619–35.5109)  CG = 0
+  CN-Chol  n =   10  dt = 1.000e-02  err = 1.381e-03  time = 0.0027 s (0.0026–0.0029)  CG = 0
+  CN-Chol  n =   20  dt = 5.000e-03  err = 3.422e-04  time = 0.0108 s (0.0106–0.0108)  CG = 0
+  CN-Chol  n =   40  dt = 2.500e-03  err = 8.537e-05  time = 0.0464 s (0.0463–0.0465)  CG = 0
+  CN-Chol  n =   80  dt = 1.250e-03  err = 2.133e-05  time = 0.2603 s (0.2602–0.2630)  CG = 0
+  CN-Chol  n =  160  dt = 6.250e-04  err = 5.332e-06  time = 1.9018 s (1.9017–1.9346)  CG = 0
 
-(4) cost components (median of 3), CG per step measured on IC-2 (first 5 steps, warm start, tol 1e-10)
-   rule  n    s     factor (s)   chol solve/step   CG/step (IC-2)   CG it/step   steps   total chol (s)   total CG (s)   factor share   cheaper
-   BE    20   1.00      0.0123        0.325 ms          1.517 ms         25.6       40        0.025           0.061       48.7%      Cholesky
-   BE    40   1.00      0.0306        0.663 ms          1.668 ms         29.0      160        0.137           0.267       22.4%      Cholesky
-   BE    80   1.00      0.1515        1.939 ms          3.526 ms         29.2      640        1.392           2.257       10.9%      Cholesky
-   BE   160   1.00      1.1478        8.295 ms          9.290 ms         28.8     2560       22.383          23.783        5.1%      Cholesky
-   CN    20   1.00      0.0060        0.301 ms          0.991 ms         26.0       20        0.012           0.020       49.9%      Cholesky
-   CN    40   2.00      0.0239        0.571 ms          2.269 ms         42.2       40        0.047           0.091       51.2%      Cholesky
-   CN    80   4.00      0.1347        1.842 ms          6.511 ms         60.4       80        0.282           0.521       47.7%      Cholesky
-   CN   160   8.00      0.6484        7.692 ms         23.339 ms         85.6      160        1.879           3.734       34.5%      Cholesky
-   BE: fitted growth  factor ~ n^2.19 (theory 4),  chol solve/step ~ n^1.56 (theory 3)
-   CN: fitted growth  factor ~ n^2.28 (theory 4),  chol solve/step ~ n^1.57 (theory 3)
-   Cholesky / CG total-time ratio (< 1 means Cholesky is cheaper), and a rough crossover by extrapolation:
-     BE rule: n=20: 0.42, n=40: 0.51, n=80: 0.62, n=160: 0.94   → slopes 4.01 vs 3.40: CG would overtake near n ≈ 177 (extrapolated)
-     CN rule: n=20: 0.61, n=40: 0.51, n=80: 0.54, n=160: 0.50   → ratio is not growing: no crossover in sight within the measured range
+(4) full runs to T = 0.1 on IC-2 (rough data), total time = median of 3 runs (min–max)
+    Cholesky: factorise once + one solve per step; its work does not depend on the data, so the
+    IC-1 runs of (3) with the same n and dt are used. CG: warm start, tol = 1e-10, measured on IC-2.
+   rule  n     s    steps   factor (s)   Cholesky total (s)        CG total on IC-2 (s)      CG it/step: all  first 5   Chol/CG   cheaper
+   BE    20   1.00     40      0.0085      0.022 (0.022–0.023)      0.025 (0.023–0.034)       12.7     25.6      0.88    Cholesky
+   BE    40   1.00    160      0.0262      0.164 (0.153–0.165)      0.095 (0.085–0.097)        8.9     29.0      1.72    CG
+   BE    80   1.00    640      0.3500      1.505 (1.478–1.539)      0.953 (0.896–1.065)        6.3     29.2      1.58    CG
+   BE   160   1.00   2560      0.6157     27.242 (26.762–35.511)      7.081 (6.592–7.854)        4.9     28.8      3.85    CG
+   CN    20   1.00     20      0.0063      0.011 (0.011–0.011)      0.018 (0.018–0.018)       20.6     26.0      0.60    Cholesky
+   CN    40   2.00     40      0.0268      0.046 (0.046–0.046)      0.068 (0.068–0.069)       27.6     42.2      0.68    Cholesky
+   CN    80   4.00     80      0.1444      0.260 (0.260–0.263)      0.310 (0.306–0.387)       33.6     60.4      0.84    Cholesky
+   CN   160   8.00    160      0.7370      1.902 (1.902–1.935)      2.265 (2.187–2.283)       39.0     85.6      0.84    Cholesky
+   BE rule, Cholesky/CG total-time ratio (< 1: Cholesky cheaper): n=20: 0.88, n=40: 1.72, n=80: 1.58, n=160: 3.85   → CG cheaper at n = [40, 80, 160]
+   CN rule, Cholesky/CG total-time ratio (< 1: Cholesky cheaper): n=20: 0.60, n=40: 0.68, n=80: 0.84, n=160: 0.84   → Cholesky cheaper at every n
    해석:
-   - IC-1(그림 (a))에서는 CG가 한 스텝에 1~2회로 끝나서(초기값이 고유벡터) Cholesky가 진다. 이건 IC-1만의 특수한 상황이다.
-   - 일반 데이터의 CG 비용(IC-2)으로 계산하면, 분해 비중은 n이 커질수록 작아져서 분해 자체는 충분히 본전을 뽑는다.
-     실제로 손해가 되는 건 한 스텝 풀이(이론 O(n³))가 CG 한 스텝(O(n²) × 반복 수)보다 빠르게 커지는 쪽이다.
-   - BE 규칙은 r = 1 로 고정이라 CG 반복 수가 일정하다 → 교차점이 가깝다.
-     CN 규칙은 r = 0.1n 이라 CG 반복이 √r 로 늘어난다 → 교차점이 훨씬 멀다.
-   ※ 시간에는 파이썬 반복문 오버헤드가 섞여 있어서, 측정 기울기가 이론보다 작게 나올 수 있다 (작은 n에서 특히).
+   - IC-1(그림 (a))에서는 CG가 한 스텝에 1~2회로 끝나서(초기값이 고유벡터) CG가 유리하다. IC-1만의 특수한 상황이다.
+   - IC-2에서도 warm start CG의 반복 수는 처음 몇 스텝에만 많고(불연속이 남아 있을 때), 해가 매끄러워지면 크게 준다.
+     그래서 처음 몇 스텝의 비용으로 전체를 추정하면 CG를 크게 과대평가한다 (위 표의 'all' 과 'first 5' 비교).
+   - 분해 한 번의 이득은 한 스텝 대입이 CG 한 스텝보다 싸야 생긴다. 대입은 O(n³)라 n이 커질수록 불리하고,
+     CG 반복이 많은 CN 규칙(r = 0.1n)에서 상대적으로 유리하다.
+   ※ 시간에는 파이썬 반복문 오버헤드가 섞여 있고 실행마다 달라진다 (괄호 안 최소–최대).

@@ -1,0 +1,7 @@
+F12 (from F16 IC-1 measurements): fastest run with PDE max-norm error <= 0.0001, T = 0.1
+  method          n     max error    time (s), median      min–max of 3 runs
+  FTCS           80   7.0486e-05            0.286011      0.276768–0.505710
+  BE+CG           -   not reached in the measured range
+  CN+CG          40   8.5368e-05            0.014094      0.013771–0.014247
+  BE+Cholesky     -   not reached in the measured range
+  CN+Cholesky    40   8.5368e-05            0.046370      0.046281–0.046493

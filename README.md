@@ -10,8 +10,8 @@ Numerical Analysis (MTH3019-2), Fall 2026, Final Project, Set F.
 
 ```bash
 uv sync
-uv run python run_all.py          # Part I–III (F5–F14), 약 20초
-uv run python run_challenge.py    # Part IV 챌린지 (F16–F20), 약 1~2분
+uv run python run_all.py          # Part I–III (F5–F14), 약 20~30초
+uv run python run_challenge.py    # Part IV 챌린지 (F16–F20) + 보고서 그림 5, 약 3~4분
 ```
 
 `uv sync`가 Python 3.13과 프로젝트 전용 `.venv`를 준비합니다.
@@ -24,9 +24,9 @@ python run_all.py
 python run_challenge.py
 ```
 
-`run_all.py`는 구현 검증을 먼저 수행한 뒤 실험별 그림(.png)과 표(.txt, .csv)를 모두 `results/` 한 폴더에 저장합니다. `run_challenge.py`도 같은 폴더에 저장합니다. 다시 실행하면 같은 이름의 파일을 덮어씁니다.
+`run_all.py`는 구현 검증을 먼저 수행한 뒤 실험별 결과를 `results/` 아래에 종류별로 저장합니다: 그림(.png)은 `results/graph/`, 수치 표(.txt)는 `results/figure/`, 데이터(.csv)는 `results/excel/`. `run_challenge.py`도 같은 곳에 저장합니다. 다시 실행하면 같은 이름의 파일을 덮어씁니다.
 
-제출한 `results/`는 Windows 11, Python 3.12.10, numpy 2.5.5에서 만들었습니다(`results/f12_work_precision.txt`에 기록). 오차·기울기·증폭인자는 어디서 실행해도 같지만, 실행 시간(F12, F16, F17)은 컴퓨터와 실행마다 달라집니다.
+제출한 `results/`는 Windows 11, Python 3.12.10, numpy 2.5.5에서 만들었습니다(`results/figure/f12_work_precision.txt`에 기록). 오차·기울기·증폭인자는 어디서 실행해도 같지만, 실행 시간(F12, F16, F17)은 컴퓨터와 실행마다 달라집니다.
 
 ## 폴더 구성
 
@@ -44,12 +44,14 @@ python run_challenge.py
 │   ├── fisher.py           # F19 Fisher 반응–확산 방정식
 │   └── variable.py         # F20 가변 확산계수
 ├── experiments/            # 과제별 실험 (과제 하나당 스크립트 하나)
-│   ├── output.py           # results/ 저장 도우미
+│   ├── output.py           # results/ 저장 도우미 (graph, figure, excel)
 │   ├── f05_f07_verify.py
+│   ├── f05_ftcs_stable.py  # 보고서 그림 1
 │   ├── f09_stability.py
 │   ├── f10_spatial_order.py
 │   ├── f11_temporal_order.py
 │   ├── f12_work_precision.py
+│   ├── f12_work_precision_f16.py  # 보고서 그림 5·표 8 (F16 결과로 그림)
 │   ├── f13_rough_data.py
 │   ├── f14_cg_study.py
 │   ├── f16_banded_cholesky.py
@@ -57,7 +59,7 @@ python run_challenge.py
 │   ├── f18_neumann.py
 │   ├── f19_fisher.py
 │   └── f20_variable_diffusivity.py
-├── results/                # 제출 시점의 그림(.png)과 표(.txt·.csv). 다시 실행하면 덮어씀
+├── results/                # 제출 시점 결과. graph/ 그림(.png), figure/ 표(.txt), excel/ 데이터(.csv). 다시 실행하면 덮어씀
 ├── run_all.py              # Part I–III 전체 실행
 ├── run_challenge.py        # 챌린지 F16–F20 전체 실행
 ├── CHALLENGE.md            # 챌린지 설명과 결과 요약
@@ -89,18 +91,18 @@ print(res["error_pde"], res["error_semi"], res["elapsed_time"], res["cg_iteratio
 
 ## 실험과 재현
 
-한 실험만 실행하려면 저장소 루트에서 `python -m experiments.f13_rough_data`처럼 모듈 이름을 사용합니다. 설정값은 각 파일의 `main` 함수 인수에서 바꿀 수 있습니다. 표는 그림과 같은 이름의 `.txt`(와 `.csv`)로 저장됩니다.
+한 실험만 실행하려면 저장소 루트에서 `python -m experiments.f13_rough_data`처럼 모듈 이름을 사용합니다(`python experiments\f13_rough_data.py`처럼 파일을 직접 실행하면 `heat`를 찾지 못합니다). 설정값은 각 파일의 `main` 함수 인수에서 바꿀 수 있습니다. 표는 그림과 같은 이름의 `.txt`(와 `.csv`)로 저장됩니다.
 
 | 과제 | experiments 모듈 | 그림과 표에서 볼 것 |
 |---|---|---|
-| F5–F7 | `f05_f07_verify` | IC-1 검증표, n ≤ 20에서 dense reference와의 차이, warm start 비교, SPD 판단, harness 출력 |
+| F5–F7 | `f05_f07_verify`, `f05_ftcs_stable` | IC-1 검증표, n ≤ 20에서 dense reference와의 차이, warm start 비교, SPD 판단, harness 출력 |
 | F9 | `f09_stability` | r = 0.20, 0.25, 0.26, 0.30에서 max\|U\|의 변화와 식 (8)의 예측선, r = 0.26의 마지막 해(체커보드) |
 | F10 | `f10_spatial_order` | CN, Δt = h, n = 10~160의 PDE 대비 오차(합산, 기울기 2.03)와 순수 공간 오차(기울기 2.00). n = 10은 적합에서 제외 |
 | F11 | `f11_temporal_order` | (a) 반이산 정확해 기준 시간 수렴(기울기 1, 1, 2), (b) PDE 기준 공간 오차 바닥 |
-| F8·F12 | `f12_work_precision` | 오차 vs 실행 시간, 3회 측정값과 중앙값, 실행 환경, 오차 1e-4에 가장 빨리 도달하는 방법 |
+| F8·F12 | `f12_work_precision`, `f12_work_precision_f16` | 오차 vs 실행 시간, 3회 측정값과 중앙값, 실행 환경. 보고서 그림 5·표 8은 F16의 IC-1 측정값으로 그린 다섯 방법 비교(`f12_work_precision_f16`, F16 다음에 실행) |
 | F13 | `f13_rough_data` | IC-2, r = 10에서 t = Δt, 2Δt, 5Δt의 단면과 2D 스냅숏, 측정 증폭인자 vs g(z) |
-| F14 | `f14_cg_study` | r에 따른 CG 반복 수, tol이 최종 오차에 주는 영향 |
-| F16 | `f16_banded_cholesky` | 밴드 Cholesky 검증, CG와의 비용 비교 (시간은 실행 환경에 따라 다름) |
+| F14 | `f14_cg_study` | r에 따른 CG 반복 수(처음 5스텝 평균과 T = 0.1까지 전체 평균. 전체 평균에서 warm start가 덜 반복한 건 r ≤ 0.5뿐), warm start가 더 많이 반복하는 이유(a-2: 앞 스텝의 CG 오차가 잔차에서 rλ배로 커짐), tol이 최종 오차에 주는 영향 |
+| F16 | `f16_banded_cholesky` | 밴드 Cholesky 검증, IC-2로 T = 0.1까지 끝까지 돌린 Cholesky·CG 총 시간 실측 비교(3회 중앙값과 최소–최대). 제출한 결과에서 BE 규칙은 n ≥ 40에서 CG, CN 규칙은 모든 n에서 Cholesky가 빠름. 시간은 실행 환경에 따라 다름 |
 | F17 | `f17_adi` | ADI의 2차 정확도, work–precision, IC-2에서 한 스텝 비용 |
 | F18 | `f18_neumann` | 단열 경계에서 전체 열량 보존, 상자가 평균값으로 퍼지는 단면 |
 | F19 | `f19_fisher` | Fisher 방정식 파면 속도가 2에 다가가는 모습 (Bramson 보정) |
@@ -108,21 +110,25 @@ print(res["error_pde"], res["error_semi"], res["elapsed_time"], res["cg_iteratio
 
 ### 보고서 그림 다시 만들기
 
-| 보고서 그림 | 파일 (`results/`) | 실행 |
+그림 파일은 `results/graph/`에 저장됩니다. 그림 5는 F16 결과를 읽어서 그리므로 F16을 먼저 실행해야 합니다(`run_challenge.py`는 이 순서로 실행합니다).
+
+| 보고서 그림 | 파일 (`results/graph/`) | 실행 |
 |---|---|---|
-| 그림 _ | `f09_max_semilog.png`, `f09_checkerboard_r026.png` | `python -m experiments.f09_stability` |
+| 그림 1 | `f05_ftcs_stable.png` | `python -m experiments.f05_ftcs_stable` |
+| 그림 2 | `f09_max_semilog.png`, `f09_checkerboard_r026.png` | `python -m experiments.f09_stability` |
 | 그림 3 | `f10_spatial_order.png` | `python -m experiments.f10_spatial_order` |
-| 그림 4 | `f11a_temporal_order.png` | `python -m experiments.f11_temporal_order` |
-| 그림 _ | `f11b_error_floor.png` | `python -m experiments.f11_temporal_order` |
-| 그림 _ | `f12_work_precision.png` | `python -m experiments.f12_work_precision` |
+| 그림 4 | `f11a_temporal_order.png`, `f11b_error_floor.png` | `python -m experiments.f11_temporal_order` |
+| 그림 5, 표 8 | `f12_work_precision_f16.png` (표: `results/figure/f12_work_precision_f16.txt`) | `python -m experiments.f16_banded_cholesky` 다음 `python -m experiments.f12_work_precision_f16` |
 | 그림 6 | `f13_cross_section.png` | `python -m experiments.f13_rough_data` |
-| 그림 _ | `f13_snapshots.png` | `python -m experiments.f13_rough_data` |
-| 그림 _ | `f14_cg_study.png` | `python -m experiments.f14_cg_study` |
-| 그림 _ | `f16_banded_cholesky.png` | `python -m experiments.f16_banded_cholesky` |
-| 그림 _ | `f17_adi.png` | `python -m experiments.f17_adi` |
-| 그림 10 | `f18_neumann.png` | `python -m experiments.f18_neumann` |
-| 그림 _ | `f19_fisher.png` | `python -m experiments.f19_fisher` |
-| 그림 _ | `f20_variable_diffusivity.png` | `python -m experiments.f20_variable_diffusivity` |
+| 그림 7, 8 | `f14_cg_study.png` (그림 7은 (a) 패널, 그림 8은 (b)·(c) 패널) | `python -m experiments.f14_cg_study` |
+| 그림 9 | `f13_snapshots.png` | `python -m experiments.f13_rough_data` |
+| 그림 10 | `f16_banded_cholesky.png` | `python -m experiments.f16_banded_cholesky` |
+| 그림 11 | `f17_adi.png` | `python -m experiments.f17_adi` |
+| 그림 12 | `f18_neumann.png` | `python -m experiments.f18_neumann` |
+| 그림 13 | `f19_fisher.png` | `python -m experiments.f19_fisher` |
+| 그림 14 | `f20_variable_diffusivity.png` | `python -m experiments.f20_variable_diffusivity` |
+
+`f12_work_precision.png`(세 방법만 비교한 F12 단독 실행 결과)는 보고서에 넣지 않았지만 F8의 시간 측정 스크립트 결과로 함께 저장됩니다.
 
 ### 실험에서 직접 정한 값
 
@@ -135,5 +141,5 @@ print(res["error_pde"], res["error_semi"], res["elapsed_time"], res["cg_iteratio
 - 시간 적분(FTCS·BE·CN)과 선형 풀이기(CG)는 직접 구현했습니다. 챌린지의 Cholesky 분해, Thomas 알고리즘, 거듭제곱법도 직접 구현했습니다. 라이브러리 풀이기는 본 계산에 쓰지 않습니다.
 - `numpy.linalg.solve`와 `numpy.linalg.eigvalsh`는 참조(reference) 비교에만 씁니다: `experiments/f05_f07_verify.py`(n ≤ 20), `experiments/f16_banded_cholesky.py`(n = 10).
 - 오차는 모두 최대노름입니다. 각 표의 첫 줄에 기준해를 적었습니다.
-- 난수 seed는 0으로 고정했습니다. 실행 시간은 3회 측정의 중앙값이고, 실행 환경은 `results/f12_work_precision.txt`에 기록됩니다.
+- 난수 seed는 0으로 고정했습니다. 실행 시간은 3회 측정의 중앙값이고, 실행 환경은 `results/figure/f12_work_precision.txt`에 기록됩니다.
 - 실행 시간은 컴퓨터마다 다르므로, 보고서에 넣는 그림은 보고서에 적을 컴퓨터에서 다시 만듭니다.

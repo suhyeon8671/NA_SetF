@@ -1,20 +1,30 @@
 F14: backward Euler, n = 80, max-norm errors
 
-(a) CG iterations per step, IC-2, tol = 1e-08, first 5 steps
-      r   zero start (step 1)   zero start (mean)   warm start (mean)   sqrt(kappa(I+rA))
-    0.25                   13                12.6                11.6               1.73
-    0.50                   18                17.2                16.4               2.23
-    1.00                   26                23.6                22.8               2.99
-    2.00                   36                32.8                32.0               4.11
-    5.00                   56                49.2                51.0               6.35
-   10.00                   77                66.8                69.8               8.86
-   20.00                   99                83.6                90.8              12.31
-   50.00                  119                97.0               109.0              18.64
-  100.00                  129               102.6               117.4              24.74
+(a) CG iterations per step, IC-2, tol = 1e-08: mean over the first 5 steps and over all steps to t <= 0.1
+      r   zero start (step 1)   zero (first 5)   warm (first 5)   sqrt(kappa(I+rA))   steps   zero (all)   warm (all)
+    0.25                   13             12.6             11.6               1.73     2560         2.66         2.33
+    0.50                   18             17.2             16.4               2.23     1280         3.45         3.41
+    1.00                   26             23.6             22.8               2.99      640         4.81         5.05
+    2.00                   36             32.8             32.0               4.11      320         7.23         7.87
+    5.00                   56             49.2             51.0               6.35      128        13.69        15.35
+   10.00                   77             66.8             69.8               8.86       64        23.14        26.25
+   20.00                   99             83.6             90.8              12.31       32        37.84        44.50
+   50.00                  119             97.0            109.0              18.64       12        69.33        81.08
+  100.00                  129            102.6            117.4              24.74        6        96.50       111.33
   fitted slope of log(iterations) vs log(r), zero start, step 1: 0.485 for r <= 10, 0.221 for r >= 10   (sqrt(r) growth → 0.5)
   r = 10, zero start, step 1, IC-2: iterations for different tol and n
     n = 40: tol 1e-04: 34, tol 1e-06: 48, tol 1e-08: 57
     n = 80: tol 1e-04: 42, tol 1e-06: 60, tol 1e-08: 77
+
+(a-2) why warm start needs more iterations, r = 10, tol = 1e-08: iterations at step m
+      m   zero start from exact U^m   warm start from exact U^m   warm start along the CG run
+      1                          77                          80                            80
+      5                          56                          59                            59
+     10                          32                          34                            42
+     20                           9                          11                            27
+     40                           4                           3                            16
+  → 앞 스텝을 정확히 풀면 warm start와 zero start가 비슷하다. CG로 이어 풀 때만 warm start가 늘어난다:
+    앞 스텝의 CG 오차(고주파 쪽)가 warm start 잔차 b − B·Uᵐ = −rA·Uᵐ 에서 rλ배(최대 8r)로 커져 다시 풀어야 한다.
 
 (b-1) IC-1 via harness (exact solutions in closed form)
        dt      r      tol     err_semi      err_PDE   CG total

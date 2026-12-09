@@ -4,11 +4,12 @@
 """
 import time
 
-from experiments import (f05_f07_verify, f09_stability, f10_spatial_order, f11_temporal_order,
+from experiments import (f05_f07_verify, f05_ftcs_stable, f09_stability, f10_spatial_order, f11_temporal_order,
                          f12_work_precision, f13_rough_data, f14_cg_study)
 
 STEPS = [
     ("F5–F7 verification", f05_f07_verify),
+    ("F5 FTCS cross-section (report Fig. 1)", f05_ftcs_stable),
     ("F9 stability limit", f09_stability),
     ("F10 spatial order", f10_spatial_order),
     ("F11 temporal order", f11_temporal_order),
